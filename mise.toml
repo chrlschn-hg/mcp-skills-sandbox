@@ -1,0 +1,13 @@
+[tools]
+node = "24.23.0"
+
+[settings]
+idiomatic_version_file_enable_tools = ["dotnet"]
+
+[tasks.server]
+description = "Run the MCP Skills server"
+run = "dotnet run --file DadJokeServer.cs -- --urls http://127.0.0.1:5000"
+
+[tasks.inspector]
+description = "Run MCP Inspector"
+run = "npx --yes @modelcontextprotocol/inspector@2.17.0"
