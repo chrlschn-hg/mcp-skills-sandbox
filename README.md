@@ -2,7 +2,7 @@
 
 ## Background
 
-This single-file .NET 11 server tests the MCP Skills extension over Streamable HTTP. It publishes one skill, `dad-joke`. Its `SKILL.md` links to `dad-joke.md`, which asks the client for one short, G-rated joke.
+This single-file .NET 11 server tests the MCP Skills extension over Streamable HTTP. It publishes one skill, `dad-joke`. Its `SKILL.md` links to `dad-joke.md`, which asks the client for two short, G-rated dad jokes.
 
 ## How to Run
 
@@ -15,6 +15,8 @@ mise trust mise.toml
 mise install
 mise run server
 ```
+
+For watch mode, use `mise run watch` or `mise run server:watch`.
 
 In a second terminal, list the skill and verify its file digests.
 

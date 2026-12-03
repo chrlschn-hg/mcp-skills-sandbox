@@ -8,6 +8,12 @@ idiomatic_version_file_enable_tools = ["dotnet"]
 description = "Run the MCP Skills server"
 run = "dotnet run --file DadJokeServer.cs -- --urls http://127.0.0.1:5000"
 
+[tasks."server:watch"]
+description = "Run the MCP Skills server and watch for edits"
+alias = "watch"
+env = { DOTNET_WATCH_RESTART_ON_RUDE_EDIT = "1" }
+run = "dotnet watch run --file DadJokeServer.cs -- --urls http://127.0.0.1:5000"
+
 [tasks.inspector]
 description = "Run MCP Inspector"
 run = "npx --yes @modelcontextprotocol/inspector@2.17.0"

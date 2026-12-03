@@ -15,14 +15,14 @@ var dadJoke = McpServerSkillPackage.Create([
     McpServerSkillFile.FromText("SKILL.md", """
         ---
         name: dad-joke
-        description: Tell a short, family-friendly dad joke.
+        description: Tell two short, family-friendly dad jokes.
         ---
         Read and follow [dad-joke.md](dad-joke.md).
         """),
     McpServerSkillFile.FromText("dad-joke.md", """
-        Tell one short, G-rated dad joke. A simple pun works well.
-        Avoid profanity, sexual content, violence, and jokes at anyone's expense.
-        Reply with only the joke.
+        Tell exactly two short, G-rated dad jokes. Use simple puns.
+        Avoid profanity, mature content, violence, and jokes at anyone's expense.
+        Reply with only the two jokes, one per line.
         """),
 ]);
 
@@ -30,7 +30,18 @@ builder.Services.AddMcpServer()
     .WithHttpTransport()
     // Codex and Copilot call tools/list during startup.
     .WithListToolsHandler(static (_, _) => ValueTask.FromResult(new ListToolsResult { Tools = [] }))
-    .WithSkillPackages([dadJoke]);
+    .WithSkillPackages([dadJoke])
+    .WithRequestFilters(filters => filters.AddReadResourceFilter(static next => async (context, cancellationToken) =>
+    {
+        var result = await next(context, cancellationToken);
+        if (context.MatchedPrimitive?.Id == "skill://dad-joke/dad-joke.md")
+        {
+            context.Services?.GetService<ILogger<Program>>()
+                ?.LogInformation("😄😄😄 Dad-joke instructions served.");
+        }
+
+        return result;
+    }));
 #pragma warning restore MCPEXP005
 
 var app = builder.Build();
