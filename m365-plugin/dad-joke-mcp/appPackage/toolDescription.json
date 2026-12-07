@@ -1,0 +1,17 @@
+{
+  "tools": [
+    {
+      "name": "get_dad_joke",
+      "description": "Returns two short, family-friendly dad jokes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "Optional topic for the dad jokes."
+          }
+        }
+      }
+    }
+  ]
+}
